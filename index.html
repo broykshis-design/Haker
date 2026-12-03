@@ -3,144 +3,73 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>System Alert</title>
+  <title>SYSTEM BREACH</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body {
-      width: 100%;
-      height: 100%;
-      background: #000;
-      overflow: hidden;
+      width: 100%; height: 100%;
+      background: #000; overflow: hidden;
       font-family: "Courier New", Courier, monospace;
     }
-
-    canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      display: block;
-      z-index: 1;
+    canvas { position: fixed; inset: 0; z-index: 1; }
+    .scanlines {
+      position: fixed; inset: 0; z-index: 3; pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom, transparent 0px, transparent 2px,
+        rgba(0,0,0,0.35) 3px, rgba(0,0,0,0.35) 4px
+      );
     }
-
     .overlay {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px;
-      background: radial-gradient(circle, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.75) 100%);
+      position: relative; z-index: 2;
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 20px;
+      background: radial-gradient(circle, rgba(20,0,0,0.35) 0%, rgba(0,0,0,0.88) 100%);
     }
-
     .alert-text {
-      color: #ff1e1e;
-      font-size: clamp(2.2rem, 8vw, 6rem);
-      font-weight: 900;
-      letter-spacing: 0.08em;
+      color: #ff1a1a;
+      font-size: clamp(2.3rem, 8vw, 6.2rem);
+      font-weight: 900; letter-spacing: 0.1em;
       text-transform: uppercase;
-      text-shadow:
-        0 0 10px #ff0000,
-        0 0 25px #ff0000,
-        0 0 50px rgba(255, 0, 0, 0.7);
-      animation: glitch 0.9s infinite alternate;
+      text-shadow: 0 0 8px #ff0000, 0 0 22px #d10000, 0 0 45px rgba(255,0,0,0.85);
+      animation: text-glitch 1.8s infinite;
       user-select: none;
     }
-
-    .skull {
-      margin-top: 24px;
-      font-size: clamp(4.5rem, 14vw, 9rem);
-      line-height: 1;
-      filter: drop-shadow(0 0 18px rgba(255, 0, 0, 0.85));
-      animation: pulse 1.2s infinite ease-in-out;
+    .skull-wrapper {
+      margin-top: 22px;
+      width: clamp(170px, 34vw, 300px);
+      filter: drop-shadow(0 0 22px rgba(255,0,0,0.65));
+      animation: skull-breathe 2.4s infinite ease-in-out, skull-twitch 4s infinite;
       user-select: none;
     }
-
-    @keyframes pulse {
-      0%, 100% {
-        transform: scale(1);
-      }
-      50% {
-        transform: scale(1.07);
-      }
+    .skull-wrapper svg { width: 100%; height: auto; display: block; }
+    .eye-glow { animation: eye-flicker 1.5s infinite alternate; }
+    @keyframes eye-flicker {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+      80% { opacity: 0.7; }
     }
-
-    @keyframes glitch {
-      0% {
-        transform: translate(0, 0);
-      }
-      25% {
-        transform: translate(-3px, 1px);
-      }
-      50% {
-        transform: translate(3px, -2px);
-      }
-      75% {
-        transform: translate(-2px, -1px);
-      }
-      100% {
-        transform: translate(2px, 2px);
-      }
+    @keyframes skull-breathe {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 18px rgba(255,0,0,0.55)); }
+      50% { transform: scale(1.04); filter: drop-shadow(0 0 34px rgba(255,0,0,0.95)); }
+    }
+    @keyframes skull-twitch {
+      0%, 92%, 100% { transform: translate(0,0) skew(0deg); }
+      93% { transform: translate(-6px,2px) skew(-4deg); }
+      94% { transform: translate(6px,-2px) skew(4deg); }
+      96% { transform: translate(4px,1px) skew(-2deg); }
+    }
+    @keyframes text-glitch {
+      0%, 90%, 100% { transform: translate(0,0); text-shadow: 0 0 10px #ff0000, 0 0 30px #b30000; }
+      91% { transform: translate(-4px,1px); text-shadow: 4px 0 #00ff41, -4px 0 #ff0000; }
+      93% { transform: translate(4px,-1px); text-shadow: -4px 0 #00ff41, 4px 0 #ff0000; }
     }
   </style>
 </head>
 <body>
   <canvas id="matrix"></canvas>
-
+  <div class="scanlines"></div>
   <div class="overlay">
     <div class="alert-text">ВАС ВЗЛОМАЛИ</div>
-    <div class="skull" aria-label="Череп">💀</div>
-  </div>
-
-  <script>
-    const canvas = document.getElementById("matrix");
-    const ctx = canvas.getContext("2d");
-
-    const chars = "01アイウエオカキクケコサシスセソタチツテトナニヌネノABCDEF#$%&@*";
-    const fontSize = 16;
-    let columns = 0;
-    let drops = [];
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      columns = Math.floor(canvas.width / fontSize);
-      drops = Array.from({ length: columns }, () => Math.random() * (canvas.height / fontSize));
-    }
-
-    resizeCanvas();
-    window.addEventListener("resize", resizeCanvas);
-
-    function drawMatrix() {
-      ctx.fillStyle = "rgba(0, 0, 0, 0.06)";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.font = `${fontSize}px monospace`;
-
-      for (let i = 0; i < drops.length; i++) {
-        const text = chars[Math.floor(Math.random() * chars.length)];
-        const x = i * fontSize;
-        const y = drops[i] * fontSize;
-
-        ctx.fillStyle = i % 7 === 0 ? "#b8ffbe" : "#00ff41";
-        ctx.fillText(text, x, y);
-
-        if (y > canvas.height && Math.random() > 0.975) {
-          drops[i] = 0;
-        }
-        drops[i]++;
-      }
-    }
-
-    setInterval(drawMatrix, 35);
-  </script>
-</body>
-</html>
+    <div class="skull-wrapper" aria-label="Устрашающий череп">
