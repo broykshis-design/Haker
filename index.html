@@ -201,19 +201,29 @@
     const canvas = document.getElementById("terminal");
     const ctx = canvas.getContext("2d");
 
-    const codeLines = [
-      "[OK] ESTABLISHING REVERSE_TCP SHELL -> 192.168.0.104:4444",
-      "sudo nmap -sS -O -p- 10.0.0.1 --script=vuln",
-      "BYPASSING UAC & KERNEL FIREWALL... [SUCCESS]",
-      "EXTRACTING /etc/shadow & SYSTEM_KEYCHAIN.DB...",
-      "INJECTING PAYLOAD: 0x7FFE89A0 -> ROOT ACCESS GRANTED",
-      "WEBCAM_STREAM: ACTIVE | MIC_CAPTURE: RECORDING...",
-      "DUMPING BROWSER_COOKIES, PASSWORDS, SESSION_TOKENS...",
-      "ssh -i id_rsa root@target-host 'rm -rf /var/log/auth.log'",
-      "TRACING GEOLOCATION... LAT: 53.9006 LON: 27.5590 [LOCKED]",
-      "UPLOADING ARCHIVE user_data_full.tar.gz [94% COMPLETE]",
-      "WARNING: REMOTE OPERATOR CONNECTED TO YOUR SCREEN"
-    ];
+    const randHex = (len) =>
+      Array.from({ length: len }, () => Math.floor(Math.random() * 16).toString(16).toUpperCase()).join("");
+    const randIP = () =>
+      `${10 + Math.floor(Math.random() * 210)}.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}.${1 + Math.floor(Math.random() * 254)}`;
+    const randPct = () => `${Math.floor(Math.random() * 100)}%`;
+
+    function generateLine() {
+      const templates = [
+        () => `[OK] REVERSE_TCP SHELL -> ${randIP()}:${1024 + Math.floor(Math.random() * 60000)}`,
+        () => `sudo nmap -sS -O -p- ${randIP()} --script=vuln [OPEN]`,
+        () => `BYPASSING KERNEL FIREWALL... OFFSET 0x${randHex(8)} [SUCCESS]`,
+        () => `EXTRACTING /etc/shadow & KEYCHAIN_${randHex(4)}.DB... [${randPct()}]`,
+        () => `INJECTING PAYLOAD: 0x${randHex(8)} -> ROOT ACCESS GRANTED`,
+        () => `WEBCAM_STREAM: ACTIVE | FRAME_${Math.floor(Math.random() * 99999)}.RAW CAPTURED`,
+        () => `DUMPING SESSION_TOKENS & COOKIES -> NODE_${randHex(6)}`,
+        () => `ssh -i id_rsa root@${randIP()} 'rm -rf /var/log/auth.log'`,
+        () => `TRACING TARGET_NODE [${randIP()}]... SIGNAL LOCKED`,
+        () => `UPLOADING ARCHIVE dump_${randHex(6)}.tar.gz [${randPct()} COMPLETE]`,
+        () => `ALERT: REMOTE OPERATOR [${randIP()}] CONNECTED TO SCREEN`,
+        () => `DECRYPTING RSA-4096 KEY... BLOCK 0x${randHex(12)} VERIFIED`
+      ];
+      return templates[Math.floor(Math.random() * templates.length)]();
+    }
 
     const fontSize = 15;
     const lineHeight = 26;
@@ -224,13 +234,13 @@
       canvas.height = window.innerHeight;
       const rows = Math.floor(canvas.height / lineHeight);
       streams = Array.from({ length: rows }, (_, row) => {
-        const text = codeLines[row % codeLines.length];
+        const text = generateLine();
         return {
           text,
           x: -Math.random() * canvas.width,
           y: (row + 1) * lineHeight,
-          speed: 1.4 + Math.random() * 2.4,
-          bright: row % 4 === 0
+          speed: (1.4 + Math.random() * 2.4) * 3,
+          bright: row % 3 === 0
         };
       });
     }
@@ -244,14 +254,16 @@
       ctx.font = `${fontSize}px "Courier New", monospace`;
 
       for (const s of streams) {
-        ctx.fillStyle = s.bright ? "rgba(150, 255, 165, 0.65)" : "rgba(0, 255, 65, 0.35)";
+        ctx.fillStyle = s.bright ? "rgba(150, 255, 165, 0.75)" : "rgba(0, 255, 65, 0.4)";
         ctx.fillText(s.text, s.x, s.y);
         s.x += s.speed;
 
         const textWidth = ctx.measureText(s.text).width;
-        if (s.x > canvas.width + 40) {
-          s.x = -textWidth - Math.random() * 200;
-          s.text = codeLines[Math.floor(Math.random() * codeLines.length)];
+        if (s.x > canvas.width + 20) {
+          s.text = generateLine();
+          s.x = -ctx.measureText(s.text).width - Math.random() * 80;
+          s.speed = (1.4 + Math.random() * 2.4) * 3;
+          s.bright = Math.random() > 0.65;
         }
       }
       requestAnimationFrame(animate);
@@ -259,5 +271,3 @@
 
     animate();
   </script>
-</body>
-</html>
