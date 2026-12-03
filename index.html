@@ -73,3 +73,118 @@
   <div class="overlay">
     <div class="alert-text">ВАС ВЗЛОМАЛИ</div>
     <div class="skull-wrapper" aria-label="Устрашающий череп">
+      <svg viewBox="0 0 320 380" xmlns="http://w3.org">
+        <defs>
+          <radialGradient id="boneGrad" cx="50%" cy="38%" r="60%">
+            <stop offset="0%" stop-color="#e2dcd0" />
+            <stop offset="55%" stop-color="#a69e90" />
+            <stop offset="85%" stop-color="#5c564d" />
+            <stop offset="100%" stop-color="#26231f" />
+          </radialGradient>
+          <linearGradient id="jawGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#8c8478" />
+            <stop offset="60%" stop-color="#4d4840" />
+            <stop offset="100%" stop-color="#1c1a17" />
+          </linearGradient>
+          <radialGradient id="redEye" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="25%" stop-color="#ff2a2a" />
+            <stop offset="65%" stop-color="#990000" />
+            <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+          </radialGradient>
+          <filter id="darkShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="6" />
+            <feOffset dx="0" dy="6" />
+            <feComponentTransfer><feFuncA type="linear" slope="0.85" /></feComponentTransfer>
+            <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs>
+
+        <g filter="url(#darkShadow)">
+          <path d="M 92 225 L 104 312 C 110 342, 132 362, 160 362 C 188 362, 210 342, 216 312 L 228 225 L 205 245 L 195 302 L 125 302 L 115 245 Z" fill="url(#jawGrad)" stroke="#171512" stroke-width="3" />
+          <path d="M 132 332 Q 160 344 188 332" fill="none" stroke="#24211d" stroke-width="4" stroke-linecap="round"/>
+        </g>
+
+        <g fill="#cfc7b6" stroke="#1a1714" stroke-width="2">
+          <rect x="126" y="280" width="10" height="24" rx="2" />
+          <rect x="137" y="278" width="11" height="27" rx="2" />
+          <rect x="149" y="277" width="11" height="28" rx="2" />
+          <rect x="160" y="277" width="11" height="28" rx="2" />
+          <rect x="172" y="278" width="11" height="27" rx="2" />
+          <rect x="184" y="280" width="10" height="24" rx="2" />
+        </g>
+
+        <g filter="url(#darkShadow)">
+          <path d="M 160 16 C 82 16, 44 72, 48 140 C 50 168, 62 184, 58 205 C 55 220, 68 236, 86 242 L 106 248 L 114 274 L 206 274 L 214 248 L 234 242 C 252 236, 265 220, 262 205 C 258 184, 270 168, 272 140 C 276 72, 238 16, 160 16 Z" fill="url(#boneGrad)" stroke="#171512" stroke-width="3.5" />
+          <path d="M 62 115 C 54 140, 56 172, 70 186 C 74 160, 74 132, 62 115 Z" fill="#26231e" opacity="0.75" />
+          <path d="M 258 115 C 266 140, 264 172, 250 186 C 246 160, 246 132, 258 115 Z" fill="#26231e" opacity="0.75" />
+          <path d="M 74 205 Q 98 228 114 244 L 92 238 Q 74 226 74 205 Z" fill="#2b2722" opacity="0.8" />
+          <path d="M 246 205 Q 222 228 206 244 L 228 238 Q 246 226 246 205 Z" fill="#2b2722" opacity="0.8" />
+        </g>
+
+        <path d="M 74 134 Q 112 116 148 144 Q 160 150 172 144 Q 208 116 246 134" fill="none" stroke="#292520" stroke-width="7" stroke-linecap="round" />
+        <g fill="none" stroke="#1f1c18" stroke-linecap="round" opacity="0.85">
+          <path d="M 128 26 L 134 48 L 125 65 L 136 86 L 131 104 L 140 120" stroke-width="2.2" />
+          <path d="M 134 48 L 146 58" stroke-width="1.4" />
+          <path d="M 224 62 L 214 82 L 220 98 L 210 116" stroke-width="1.8" />
+          <path d="M 86 202 L 96 218 L 91 232" stroke-width="1.6" />
+        </g>
+
+        <path d="M 82 152 C 86 134, 126 134, 142 150 C 148 166, 138 194, 114 196 C 90 198, 78 174, 82 152 Z" fill="#080606" stroke="#1f1b18" stroke-width="4" />
+        <path d="M 238 152 C 234 134, 194 134, 178 150 C 172 166, 182 194, 206 196 C 230 198, 242 174, 238 152 Z" fill="#080606" stroke="#1f1b18" stroke-width="4" />
+
+        <g class="eye-glow">
+          <circle cx="114" cy="166" r="22" fill="url(#redEye)" />
+          <circle cx="114" cy="166" r="4.5" fill="#ffdddd" />
+          <circle cx="206" cy="166" r="22" fill="url(#redEye)" />
+          <circle cx="206" cy="166" r="4.5" fill="#ffdddd" />
+        </g>
+
+        <path d="M 160 178 L 143 222 C 141 229, 152 232, 158 224 L 160 212 L 162 224 C 168 232, 179 229, 177 222 Z" fill="#0a0808" stroke="#24201b" stroke-width="2.5" />
+
+        <g fill="#dbd3c3" stroke="#1a1714" stroke-width="2">
+          <path d="M 118 256 L 127 256 L 126 279 C 122 282, 119 280, 118 276 Z" />
+          <path d="M 128 256 L 138 256 L 138 283 C 133 286, 129 285, 128 281 Z" />
+          <path d="M 139 256 L 149 256 L 149 286 C 144 289, 140 288, 139 284 Z" />
+          <path d="M 150 256 L 160 256 L 160 288 C 155 290, 151 289, 150 286 Z" />
+          <path d="M 160 256 L 170 256 L 170 288 C 166 290, 162 289, 160 286 Z" />
+          <path d="M 171 256 L 181 256 L 181 286 C 177 289, 172 288, 171 284 Z" />
+          <path d="M 182 256 L 192 256 L 192 283 C 188 286, 183 285, 182 281 Z" />
+          <path d="M 193 256 L 202 256 L 202 276 C 201 280, 198 282, 194 279 Z" />
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("matrix");
+    const ctx = canvas.getContext("2d");
+    const chars = "01アイウエオカキクケコサシスセソタチツテトナニヌネノABCDEF#$%&@*";
+    const fontSize = 16;
+    let columns = 0, drops = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      columns = Math.floor(canvas.width / fontSize);
+      drops = Array.from({ length: columns }, () => Math.random() * (canvas.height / fontSize));
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    function drawMatrix() {
+      ctx.fillStyle = "rgba(0, 0, 0, 0.06)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.font = `${fontSize}px monospace`;
+      for (let i = 0; i < drops.length; i++) {
+        const text = chars[Math.floor(Math.random() * chars.length)];
+        ctx.fillStyle = i % 7 === 0 ? "#b8ffbe" : "#00ff41";
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+      }
+    }
+    setInterval(drawMatrix, 35);
+  </script>
+</body>
+</html>
